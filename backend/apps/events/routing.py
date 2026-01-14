@@ -1,0 +1,6 @@
+from django.urls import re_path
+from . import consumers
+
+websocket_urlpatterns = [
+    re_path(r'ws/events/group/(?P<group_id>\w+)/$', consumers.EventConsumer.as_asgi()),
+]

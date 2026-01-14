@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: agenda-coletiva
+    env: python
+    buildCommand: pip install -r requirements.txt && cd backend && python manage.py collectstatic --noinput
+    startCommand: cd backend && daphne -b 0.0.0.0 -p $PORT agenda_coletiva.asgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: agenda_coletiva.settings.production
+      - key: PYTHON_VERSION
+        value: 3.11.7
